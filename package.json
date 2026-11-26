@@ -11,7 +11,7 @@
     "url": "https://github.com/JedWatson/react-select.git"
   },
   "dependencies": {
-    "react-input-autosize": "github:dosomegood/react-input-autosize"
+    "react-input-autosize": "^0.6.2"
   },
   "devDependencies": {
     "babel": "^5.8.23",
