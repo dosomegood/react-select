@@ -4,7 +4,7 @@
 
 var React = require("react");
 var ReactDOM = require("react-dom");
-var Input = require("react-input-autosize");
+var Input = require("react-input-autosize").default;
 var classes = require("classnames");
 var Value = require("./Value");
 var SingleValue = require("./SingleValue");
@@ -82,7 +82,7 @@ class Select extends React.Component {
 			var eventOccuredOutsideMenu = this.clickedOutsideElement(menuElem, event);
 			var eventOccuredOutsideControl = this.clickedOutsideElement(
 				controlElem,
-				event
+				event,
 			);
 
 			// Hide dropdown menu if click occurred outside of menu
@@ -91,7 +91,7 @@ class Select extends React.Component {
 					{
 						isOpen: false,
 					},
-					this._unbindCloseMenuIfClickedOutside
+					this._unbindCloseMenuIfClickedOutside,
 				);
 			}
 		};
@@ -149,8 +149,8 @@ class Select extends React.Component {
 					this.getStateFromValue(
 						newProps.value,
 						(newState && newState.options) || newProps.options,
-						newProps.placeholder
-					)
+						newProps.placeholder,
+					),
 				);
 			};
 			if (this.props.asyncOptions) {
@@ -261,8 +261,8 @@ class Select extends React.Component {
 					values === ""
 						? []
 						: this.props.multi
-						? values.split(this.props.delimiter)
-						: [values];
+							? values.split(this.props.delimiter)
+							: [values];
 			} else {
 				values = values !== undefined && values !== null ? [values] : [];
 			}
@@ -321,7 +321,7 @@ class Select extends React.Component {
 		this.setValue(
 			this.state.values.filter(function (value) {
 				return value !== valueToRemove;
-			})
+			}),
 		);
 	}
 
@@ -369,7 +369,7 @@ class Select extends React.Component {
 				{
 					isOpen: false,
 				},
-				this._unbindCloseMenuIfClickedOutside
+				this._unbindCloseMenuIfClickedOutside,
 			);
 			return;
 		}
@@ -379,7 +379,7 @@ class Select extends React.Component {
 				{
 					isOpen: true,
 				},
-				this._bindCloseMenuIfClickedOutside
+				this._bindCloseMenuIfClickedOutside,
 			);
 		} else {
 			this._openAfterFocus = true;
@@ -419,7 +419,7 @@ class Select extends React.Component {
 			{
 				isOpen: false,
 			},
-			this._unbindCloseMenuIfClickedOutside
+			this._unbindCloseMenuIfClickedOutside,
 		);
 	}
 
@@ -436,7 +436,7 @@ class Select extends React.Component {
 				} else {
 					this._unbindCloseMenuIfClickedOutside();
 				}
-			}
+			},
 		);
 		this._openAfterFocus = false;
 		if (this.props.onFocus) {
@@ -540,7 +540,7 @@ class Select extends React.Component {
 					isLoading: false,
 					isOpen: true,
 				},
-				this._bindCloseMenuIfClickedOutside
+				this._bindCloseMenuIfClickedOutside,
 			);
 		} else {
 			var filteredOptions = this.filterOptions(this.state.options);
@@ -551,7 +551,7 @@ class Select extends React.Component {
 					filteredOptions: filteredOptions,
 					focusedOption: this._getNewFocusedOption(filteredOptions),
 				},
-				this._bindCloseMenuIfClickedOutside
+				this._bindCloseMenuIfClickedOutside,
 			);
 		}
 	}
@@ -626,7 +626,7 @@ class Select extends React.Component {
 				},
 				(err) => {
 					optionsResponseHandler(err);
-				}
+				},
 			);
 		}
 	}
@@ -634,7 +634,7 @@ class Select extends React.Component {
 	filterOptions(options, values) {
 		var filterValue = this._optionsFilterString;
 		var exclude = (values || this.state.values).map(
-			(i) => i[this.props.valueKey]
+			(i) => i[this.props.valueKey],
 		);
 		if (this.props.filterOptions) {
 			return this.props.filterOptions.call(this, options, filterValue, exclude);
@@ -673,7 +673,7 @@ class Select extends React.Component {
 						value: this.state.inputValue,
 						label: this.state.inputValue,
 						create: true,
-				  };
+					};
 
 			return this.selectValue(newOption);
 		}
@@ -711,7 +711,7 @@ class Select extends React.Component {
 						this.state.focusedOption ||
 						ops[dir === "next" ? 0 : ops.length - 1],
 				},
-				this._bindCloseMenuIfClickedOutside
+				this._bindCloseMenuIfClickedOutside,
 			);
 			return;
 		}
@@ -772,7 +772,7 @@ class Select extends React.Component {
 						value: inputValue,
 						label: inputValue,
 						create: true,
-				  };
+					};
 			options.unshift(newOption);
 		}
 		var ops = Object.keys(options).map(function (key) {
@@ -867,7 +867,7 @@ class Select extends React.Component {
 						option={val}
 						renderer={this.props.valueRenderer}
 						disabled={this.props.disabled}
-					/>
+					/>,
 				);
 			} else {
 				var singleValueComponent = React.createElement(
@@ -876,7 +876,7 @@ class Select extends React.Component {
 						key: "placeholder",
 						value: val,
 						placeholder: this.state.placeholder,
-					}
+					},
 				);
 				value.push(singleValueComponent);
 			}
